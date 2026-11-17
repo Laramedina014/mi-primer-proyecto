@@ -47,10 +47,10 @@ Este repositorio contiene la integración de un sistema completo de gestión de 
 2. Abrir en el navegador: Ingresar a http://127.0.0.1:8000/
 
     📌 Rutas principales
-    / : Página principal con listado de posts.
-    /accounts/registro/ : Alta de nuevos usuarios.
-    /accounts/login/ : Inicio de sesión.
-    /accounts/logout/ : Cierre de sesión y redirección al inicio.
-    /accounts/perfil/ : Visualización de datos y avatar del usuario logueado.
-    /accounts/perfil/editar/ : Formulario de edición de datos personales y avatar.
-    /accounts/password/cambiar/ : Cambio de contraseña.
+   - / : Página principal con listado de posts.
+   - /accounts/registro/ : Alta de nuevos usuarios.
+   - /accounts/login/ : Inicio de sesión.
+   - /accounts/logout/ : Cierre de sesión y redirección al inicio.
+   - /accounts/perfil/ : Visualización de datos y avatar del usuario logueado.
+   - /accounts/perfil/editar/ : Formulario de edición de datos personales y avatar.
+   - /accounts/password/cambiar/ : Cambio de contraseña.
