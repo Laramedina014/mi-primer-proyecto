@@ -1,49 +1,56 @@
-# Blog Django - Preentrega 10:#
-- Blog web desarrollado con Django enfocado en Health Data & Bioanalytics.
+# Blog Django - Preentrega 11: Autenticación, Usuarios y Perfiles
 
-Descripción:
-- Este repositorio contiene la implementación del flujo CRUD completo para publicaciones y el soporte para gestión de archivos multimedia en Django. 
-- Contenido: app posts, soporte de imágenes con Pillow, formularios con request.FILES, vistas para crear, listar, ver detalle, editar y eliminar posts, además de páginas estáticas (Inicio, Acerca de mí y Contacto).
+Blog web desarrollado con Django enfocado en **Health Data & Bioanalytics**.
 
-Estructura del proyecto
-- blog_project/: configuración principal del proyecto Django (settings.py, urls.py con configuración de media).
-- osts/: aplicación con modelos (Post con ImageField), formularios (PostForm), vistas CRUD y templates.
-- media/: directorio para el almacenamiento local de imágenes subidas (ignorado en Git con media/).
-- manage.py: script de administración de Django.
-- .gitignore: exclusión de archivos temporales (pycache), base de datos local (db.sqlite3), carpeta media/ y entorno virtual (venv/).
-- requirements.txt: listado de dependencias del proyecto (Django y Pillow).
+## 📄 Descripción
+Este repositorio contiene la integración de un sistema completo de gestión de usuarios, perfiles personalizados con soporte de avatares y control de acceso mediante rutas protegidas, complementando el flujo CRUD y soporte multimedia de entregas anteriores.
 
-Requisitos previos:
-- Python 3.10 o superior
-- Git
-- Instalación y puesta en marcha
-- Clonar el repositorio: git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+---
 
-Entrar a la carpeta del proyecto: 
-- cd TU_REPOSITORIO
+## ✨ Nuevas funcionalidades incorporadas
 
-Crear el entorno virtual: 
-- python -m venv venv
+### 1. Sistema de Autenticación
+* **Registro de usuarios:** Formulario personalizado con validación de correo electrónico.
+* **Inicio y cierre de sesión:** Integración de vistas de Login y Logout personalizadas.
+* **Cambio de contraseña:** Flujo seguro para la actualización de claves.
 
-Activar el entorno virtual:
+### 2. Perfiles de Usuario (`accounts`)
+* **Modelo `Perfil`:** Extensión del modelo `User` estándar de Django mediante relación `OneToOneField`.
+* **Campos del perfil:** Avatar (`ImageField`), biografía (`TextField`) y enlace web (`URLField`).
+* **Creación automática:** Generación del perfil al completar el registro.
+* **Vista y edición:** Visualización del perfil con avatar y formulario combinado (`UserEditForm` + `PerfilForm`) con soporte `enctype="multipart/form-data"`.
 
-- En Windows PowerShell: .\venv\Scripts\Activate.ps1
-- Instalar dependencias: pip install -r requirements.txt
+### 3. Seguridad y Control de Acceso
+* **Protección de rutas:** Decorador `@login_required` para restringir la creación, edición y eliminación de posts, así como la gestión del perfil, solo a usuarios autenticados.
 
-- Aplicar migraciones: python manage.py migrate
+---
 
-- Ejecutar el servidor de desarrollo: python manage.py runserver
+## 📁 Estructura del proyecto
 
-- Abrir en el navegador: http://127.0.0.1:8000/
+* `blog_project/`: Configuración general del proyecto (`settings.py`, `urls.py` con inclusión de rutas y soporte de media).
+* `posts/`: App de publicaciones con modelos, formularios, vistas CRUD y templates.
+* `accounts/`: App de autenticación y gestión de usuarios (modelo `Perfil`, formularios `UserEditForm`/`PerfilForm`, vistas de registro, perfil y logout).
+* `media/`: Directorio local para almacenamiento de imágenes de posts y avatares de perfil (ignorado en Git).
+* `manage.py`: Script de administración de Django.
+* `.gitignore`: Exclusión de entornos virtuales (`venv/`), base de datos (`db.sqlite3`), archivos `media/` y temporales `__pycache__`.
+* `requirements.txt`: Listado de dependencias (`Django` y `Pillow`).
 
-Configuración de Archivos Multimedia (Imágenes): 
-- Instalación de Pillow: pip install Pillow
+---
 
-Configuración en settings.py:
-- MEDIA_URL = '/media/' MEDIA_ROOT = BASE_DIR / 'media'
+## ⚙️ Instalación y puesta en marcha
 
-Rutas para servir imágenes en urls.py principal: 
-- Se agregaron settings.MEDIA_URL y settings.MEDIA_ROOT mediante la función static() dentro del condicional if settings.DEBUG:.
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+   cd TU_REPOSITORIO
 
-Formularios HTML: 
-- Se incluyó el atributo enctype="multipart/form-data" en las etiquetas <form> de creación y edición de posts para permitir la carga de imágenes (request.FILES).
+2. Abrir en el navegador: Ingresar a http://127.0.0.1:8000/
+
+    📌 Rutas principales
+    / : Página principal con listado de posts.
+    /accounts/registro/ : Alta de nuevos usuarios.
+    /accounts/login/ : Inicio de sesión.
+    /accounts/logout/ : Cierre de sesión y redirección al inicio.
+    /accounts/perfil/ : Visualización de datos y avatar del usuario logueado.
+    /accounts/perfil/editar/ : Formulario de edición de datos personales y avatar.
+    /accounts/password/cambiar/ : Cambio de contraseña.
