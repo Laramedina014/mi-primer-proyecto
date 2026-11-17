@@ -34,12 +34,14 @@ INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
+    #Maneja usuarios, grupos y permisos.
     'django.contrib.sessions',
     'django.contrib.messages',
     #carpeta estatica
     'django.contrib.staticfiles',
     #mi app
     'posts.apps.PostsConfig',
+    'accounts', 
 ]
 
 MIDDLEWARE = [
@@ -135,3 +137,8 @@ MEDIA_URL = "/media/"
 
 # en la raíz del proyecto.
 MEDIA_ROOT = BASE_DIR / "media"
+
+LOGOUT_REDIRECT_URL = "login"  # O 'lista_posts', según a dónde quieras enviarlo
+LOGIN_REDIRECT_URL = "lista_posts"
+LOGIN_URL = "login"
+
