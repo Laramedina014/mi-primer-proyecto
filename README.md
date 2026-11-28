@@ -41,16 +41,52 @@ Este repositorio contiene la integración de un sistema completo de gestión de 
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-   cd TU_REPOSITORIO
+   git clone https://github.com/Laramedina014/mi-primer-proyecto.git
+   cd mi-primer-proyecto
+   ```
 
-2. Abrir en el navegador: Ingresar a http://127.0.0.1:8000/
+2. **Crear y activar el entorno virtual:**
+   - En Windows (PowerShell):
+     ```bash
+     python -m venv venv
+     venv\Scripts\Activate.ps1
+     ```
+   - En Linux/macOS:
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
 
-    📌 Rutas principales
-   - / : Página principal con listado de posts.
-   - /accounts/registro/ : Alta de nuevos usuarios.
-   - /accounts/login/ : Inicio de sesión.
-   - /accounts/logout/ : Cierre de sesión y redirección al inicio.
-   - /accounts/perfil/ : Visualización de datos y avatar del usuario logueado.
-   - /accounts/perfil/editar/ : Formulario de edición de datos personales y avatar.
-   - /accounts/password/cambiar/ : Cambio de contraseña.
+3. **Instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Ejecutar migraciones:**
+   ```bash
+   python manage.py migrate
+   ```
+
+5. **(Opcional) Crear un superusuario:**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+6. **Iniciar el servidor de desarrollo:**
+   ```bash
+   python manage.py runserver
+   ```
+
+7. **Abrir en el navegador:**
+   Ingresar a [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+---
+
+## 📌 Rutas principales
+* `/` : Página principal con listado de posts.
+* `/accounts/registro/` : Alta de nuevos usuarios.
+* `/accounts/login/` : Inicio de sesión.
+* `/accounts/logout/` : Cierre de sesión y redirección al inicio.
+* `/accounts/perfil/` : Visualización de datos y avatar del usuario logueado.
+* `/accounts/perfil/editar/` : Formulario de edición de datos personales y avatar.
+* `/accounts/password/cambiar/` : Cambio de contraseña.
