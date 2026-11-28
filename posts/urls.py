@@ -6,6 +6,7 @@ urlpatterns = [
     path("", views.inicio, name="inicio"),
     path("acerca/", views.acerca, name="acerca"),
     path("contacto/", views.contacto, name="contacto"),
+    
 
     # Rutas de Posts
     path("posts/", views.lista_posts, name="lista_posts"),
@@ -13,6 +14,8 @@ urlpatterns = [
     path("posts/<slug:slug>/", views.detalle_post, name="detalle_post"),
     path("posts/<slug:slug>/editar/", views.editar_post, name="editar_post"),
     path("posts/<slug:slug>/eliminar/", views.eliminar_post, name="eliminar_post"),
+    
+
 ]
 
 

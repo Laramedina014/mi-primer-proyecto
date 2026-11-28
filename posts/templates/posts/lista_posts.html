@@ -3,9 +3,11 @@
 {% block title %}Listado de posts | Mi Blog{% endblock %}
 
 {% block content %}
-        <h1>Listado de posts</h1>
+    <h1>Listado de posts</h1>
 
-    <a href="{% url 'crear_post' %}">Crear nuevo post</a>
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'crear_post' %}">Crear nuevo post</a></p>
+    {% endif %}
 
     {% for post in posts %}
         <article>
@@ -23,16 +25,17 @@
             <p>Autor: {{ post.autor }}</p>
             <p>Estado: {{ post.estado }}</p>
             <p>Fecha: {{ post.fecha_creacion }}</p>
+
+            {% if user.is_authenticated and user == post.autor %}
+                <p>
+                    <a href="{% url 'editar_post' post.slug %}">Editar</a> |
+                    <a href="{% url 'eliminar_post' post.slug %}">Eliminar</a>
+                </p>
+            {% endif %}
+            <hr />
         </article>
     {% empty %}
         <p>No hay posts cargados.</p>
     {% endfor %}
 
-
 {% endblock %}
-
-
-
-
-
-
