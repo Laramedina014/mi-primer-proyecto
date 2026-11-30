@@ -1,62 +1,80 @@
-# Blog Django - Entrega Final
-
-Blog web desarrollado con Django enfocado en **Health Data & Bioanalytics**.
+# Blog Django - Health Data & Bioanalytics (Entrega Final)
 
 ## Descripción
 
-Proyecto web completo con gestión de usuarios, perfiles personalizados, publicación y administración de artículos con soporte multimedia, búsqueda dinámica y paginación.
+Blog web completo desarrollado con Django enfocado en la divulgación de artículos sobre Health Data y Bioanalítica. La plataforma permite gestionar publicaciones con imágenes, cuenta con autenticación de usuarios, perfiles personalizados con avatar, buscador con filtros y paginación.
+
+## Tecnologías utilizadas
+
+- Python 3
+- Django
+- Pillow (manejo de imágenes)
+- Bootstrap 5 (estilos y diseño responsivo)
+- SQLite (base de datos por defecto)
 
 ## Funcionalidades principales
 
-- **Gestión de posts (CRUD):** creación, edición, detalle y eliminación de publicaciones con imágenes.
-- **Búsqueda y paginación:** filtrado dinámico por título y contenido con `Q` (`icontains`) y navegación paginada.
-- **Autenticación y perfiles (`accounts`):** registro, login, logout, cambio de contraseña y edición de perfil con avatar.
-- **Seguridad y experiencia (UX):** rutas protegidas con `@login_required`, permisos de autor en publicaciones, mensajes flash y estados vacíos.
+- **Publicaciones (CRUD):** creación, lectura detallada, edición y eliminación de artículos con imágenes.
+- **Búsqueda y filtros:** búsqueda dinámica por título y contenido usando consultas `Q` (`icontains`).
+- **Paginación:** navegación por páginas manteniendo activos los términos de búsqueda.
+- **Autenticación y perfiles:** registro, login, logout, cambio de contraseña y edición de perfil con avatar.
+- **Seguridad:** rutas protegidas (`@login_required`), control de autoría sobre las publicaciones y mensajes flash de estado.
 
-## Estructura del proyecto
+## Instalación y puesta en marcha
 
-- `blog_project/`: configuración principal del proyecto (`settings.py`, `urls.py`).
-- `posts/`: app de publicaciones (modelos, formularios, vistas CRUD, búsqueda y templates).
-- `accounts/`: app de usuarios (modelo `Perfil`, formularios de edición y autenticación).
-- `media/`: almacenamiento local de imágenes y avatares (ignorado en Git).
-- `requirements.txt`: dependencias del proyecto (Django, Pillow).
+Seguí estos pasos para clonar y ejecutar el proyecto desde cero:
 
-## Instalación y ejecución
+### 1. Clonar el repositorio
 
-1. **Clonar el repositorio:**
+```bash
+git clone https://github.com/Laramedina014/mi-primer-proyecto.git
+cd mi-primer-proyecto
+```
 
-   ```bash
-   git clone https://github.com/Laramedina014/mi-primer-proyecto.git
-   cd mi-primer-proyecto
-   ```
+### 2. Crear y activar el entorno virtual
 
-2. **Crear y activar el entorno virtual:**
+En Windows:
 
-   En Windows:
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
 
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   ```
+En macOS / Linux:
 
-   En Linux o macOS:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
+### 3. Instalar dependencias
 
-3. **Instalar dependencias y migrar:**
+```bash
+pip install -r requirements.txt
+```
 
-   ```bash
-   pip install -r requirements.txt
-   python manage.py migrate
-   ```
+### 4. Ejecutar migraciones
 
-4. **Ejecutar el servidor:**
+```bash
+python manage.py migrate
+```
 
-   ```bash
-   python manage.py runserver
-   ```
+### 5. Crear un superusuario (opcional para acceder a `/admin/`)
 
-5. **Ingresar desde el navegador en:** http://127.0.0.1:8000/
+```bash
+python manage.py createsuperuser
+```
+
+Seguí las instrucciones en consola para definir usuario, email y contraseña.
+
+### 6. Iniciar el servidor de desarrollo
+
+```bash
+python manage.py runserver
+```
+
+Ingresá en tu navegador a: http://127.0.0.1:8000/
+
+## Autor
+
+- Lara Medina
