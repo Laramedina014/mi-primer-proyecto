@@ -1,39 +1,90 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{% block title %}Mi Blog{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'posts/css/style.css' %}">
+    <!-- Fuentes de Google e íconos FontAwesome -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+
+    <!-- Estilos de Clean Blog -->
+    <link rel="stylesheet" href="{% static 'posts/css/styles.css' %}">
 </head>
 <body>
-    <header class="site-header">
-        <img src="{% static 'posts/img/salud.png' %}" alt="Logo del blog" class="logo">
-        <h1>Mi Blog</h1>
 
-        <nav class="site-nav">
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'lista_posts' %}">Posts</a>
-            <a href="{% url 'contacto' %}">Contacto</a>
-            <a href="{% url 'acerca' %}"> Acerca de </a>
-            <a href="{% url 'perfil' %}">Mi Perfil</a>
+    <!-- Menú de navegación (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                <img src="{% static 'posts/img/salud.png' %}" alt="Logo" style="height: 30px; margin-right: 8px;">
+                Mi Blog
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'inicio' %}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'lista_posts' %}">Posts</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'contacto' %}">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'acerca' %}">Acerca de</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{% url 'perfil' %}">Mi Perfil</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-        </nav>
+    <!-- Cabecera principal (Header) -->
+    <header class="masthead" style="background-image: url('{% static 'posts/assets/img/home-bg.jpg' %}')">
+        <div class="container position-relative px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <div class="site-heading">
+                        <h1>{% block header_titulo %}Mi Blog{% endblock %}</h1>
+                        <span class="subheading">{% block header_subtitulo %}Un espacio para compartir ideas{% endblock %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="site-main">
-        {% block content %}
-        {% endblock %}
+    <!-- Contenido principal -->
+    <main class="mb-4">
+        <div class="container px-4 px-lg-5">
+            <!-- Bloque de mensajes y alertas -->
+            {% if messages %}
+                <div class="mensajes-container">
+                    {% for message in messages %}
+                        <div class="alerta alerta-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Bloque de contenido único -->
+            {% block content %}
+            {% endblock %}
+        </div>
     </main>
 
-    <footer class="site-footer">
-        <p>Creado con Django</p>
+    <!-- Pie de página (Footer) -->
+    <footer class="border-top">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <div class="small text-center text-muted fst-italic">Creado con Django &bull; Coderhouse</div>
+                </div>
+            </div>
+        </div>
     </footer>
-    <script src="{% static 'posts/js/main.js' %}"></script>
 
+    <!-- Scripts de Bootstrap y Clean Blog -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'posts/js/scripts.js' %}"></script>
 </body>
 </html>
-
-

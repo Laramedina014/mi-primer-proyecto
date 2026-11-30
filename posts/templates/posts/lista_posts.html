@@ -1,41 +1,111 @@
 {% extends "posts/base.html" %}
 
 {% block title %}Listado de posts | Mi Blog{% endblock %}
+{% block header_titulo %}Publicaciones{% endblock %}
+{% block header_subtitulo %}Explorá las últimas entradas del blog{% endblock %}
 
 {% block content %}
-    <h1>Listado de posts</h1>
+<div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
 
-    {% if user.is_authenticated %}
-        <p><a href="{% url 'crear_post' %}">Crear nuevo post</a></p>
-    {% endif %}
+        <!-- Botón para crear nuevo post si la sesión está activa -->
+        {% if user.is_authenticated %}
+            <div class="d-flex justify-content-end mb-4">
+                <a class="btn btn-primary text-uppercase" href="{% url 'crear_post' %}">+ Crear nuevo post</a>
+            </div>
+        {% endif %}
 
-    {% for post in posts %}
-        <article>
-            {% if post.imagen %}
-                <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" width="250" />
-            {% endif %}
+        <!-- Formulario de búsqueda -->
+        <form method="get" action="{% url 'lista_posts' %}" class="mb-4">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    name="q" 
+                    class="form-control" 
+                    placeholder="Buscar publicaciones por título o contenido..." 
+                    value="{{ busqueda }}"
+                >
+                <button class="btn btn-primary" type="submit">Buscar</button>
+                {% if busqueda %}
+                    <a href="{% url 'lista_posts' %}" class="btn btn-outline-secondary">Limpiar</a>
+                {% endif %}
+            </div>
+        </form>
 
-            <h2>
+        <!-- Listado dinámico de publicaciones -->
+        {% for post in posts %}
+            <article class="post-preview">
+                {% if post.imagen %}
+                    <div class="mb-3 text-center">
+                        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: cover; width: 100%;">
+                    </div>
+                {% endif %}
+
                 <a href="{% url 'detalle_post' post.slug %}">
-                    {{ post.titulo }}
+                    <h2 class="post-title">{{ post.titulo }}</h2>
+                    <h3 class="post-subtitle font-weight-light text-muted">
+                        {{ post.contenido|truncatewords:30 }}
+                    </h3>
                 </a>
-            </h2>
 
-            <p>{{ post.contenido|truncatewords:30 }}</p>
-            <p>Autor: {{ post.autor }}</p>
-            <p>Estado: {{ post.estado }}</p>
-            <p>Fecha: {{ post.fecha_creacion }}</p>
-
-            {% if user.is_authenticated and user == post.autor %}
-                <p>
-                    <a href="{% url 'editar_post' post.slug %}">Editar</a> |
-                    <a href="{% url 'eliminar_post' post.slug %}">Eliminar</a>
+                <p class="post-meta">
+                    Publicado por <strong>{{ post.autor.username|default:post.autor|default:"Anónimo" }}</strong>
+                    el {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+                    {% if post.estado %}
+                        &bull; <span class="badge bg-secondary">{{ post.estado }}</span>
+                    {% endif %}
                 </p>
-            {% endif %}
-            <hr />
-        </article>
-    {% empty %}
-        <p>No hay posts cargados.</p>
-    {% endfor %}
 
+                <!-- Acciones solo para el autor del post -->
+                {% if user.is_authenticated and user == post.autor %}
+                    <div class="mt-2">
+                        <a href="{% url 'editar_post' post.slug %}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a href="{% url 'eliminar_post' post.slug %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </div>
+                {% endif %}
+            </article>
+
+            <hr class="my-4" />
+        {% empty %}
+            <div class="alert alert-info text-center" role="alert">
+                {% if busqueda %}
+                    No se encontraron publicaciones que coincidan con "<strong>{{ busqueda }}</strong>".
+                {% else %}
+                    No hay posts cargados todavía. ¡Sé el primero en crear uno!
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <!-- Paginación de publicaciones -->
+        {% if posts.has_other_pages %}
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <div>
+                    {% if posts.has_previous %}
+                        <a class="btn btn-primary text-uppercase" href="?page={{ posts.previous_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">
+                            &larr; Recientes
+                        </a>
+                    {% endif %}
+                </div>
+
+                <span class="text-muted small">
+                    Página {{ posts.number }} de {{ posts.paginator.num_pages }}
+                </span>
+
+                <div>
+                    {% if posts.has_next %}
+                        <a class="btn btn-primary text-uppercase" href="?page={{ posts.next_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">
+                            Anteriores &rarr;
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
 {% endblock %}
+
+
+
+
+

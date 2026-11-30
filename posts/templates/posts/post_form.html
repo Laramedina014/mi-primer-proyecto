@@ -1,38 +1,45 @@
 {% extends "posts/base.html" %}
 
-{% block title %} Crear post| Mi Blog{% endblock %}
+{% block title %}{{ titulo_pagina|default:"Formulario de Post" }} | Mi Blog{% endblock %}
+{% block header_titulo %}{{ titulo_pagina|default:"Publicación" }}{% endblock %}
+{% block header_subtitulo %}Completá los datos del post para continuar{% endblock %}
 
 {% block content %}
-    
+<div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
 
-    <h1>{{ titulo_pagina }}</h1>
+        <div class="card shadow-sm p-4 mb-4">
 
+            <!-- Vista previa de imagen si ya existe al editar -->
+            {% if post and post.imagen %}
+                <div class="mb-4 text-center">
+                    <p class="text-muted small mb-2">Imagen actual:</p>
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: cover;">
+                </div>
+            {% endif %}
 
+            <!-- Formulario principal -->
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
 
-    {% if post and post.imagen %}
-        <p>Imagen actual:</p>
-        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" width="300" />
-    {% endif %}
+                {{ form.as_p }}
 
+                <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3">
+                    <button type="submit" class="btn btn-primary text-uppercase">
+                        {{ texto_boton|default:"Guardar" }}
+                    </button>
 
+                    <!-- Enlace dinámico según sea edición o creación -->
+                    {% if post %}
+                        <a href="{% url 'detalle_post' post.slug %}" class="btn btn-sm btn-outline-secondary">Cancelar edición</a>
+                    {% else %}
+                        <a href="{% url 'lista_posts' %}" class="btn btn-sm btn-outline-secondary">Cancelar creación</a>
+                    {% endif %}
+                </div>
+            </form>
 
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
+        </div>
 
-        {{ form.as_p }}
-
-        <button type="submit">{{ texto_boton }}</button>
-    </form>
-
-
-
-    {% if post %}
-        <a href="{% url 'detalle_post' post.slug %}">Cancelar edición</a>
-    {% else %}
-        <a href="{% url 'lista_posts' %}">Cancelar creación</a>
-    {% endif %}
-
+    </div>
+</div>
 {% endblock %}
-
-
-

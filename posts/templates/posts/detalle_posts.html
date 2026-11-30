@@ -1,30 +1,46 @@
 {% extends "posts/base.html" %}
 
-{% block title %} Detalle del Post | Mi Blog{% endblock %}
+{% block title %}{{ post.titulo }} | Mi Blog{% endblock %}
+{% block header_titulo %}{{ post.titulo }}{% endblock %}
+{% block header_subtitulo %}Publicado por {{ post.autor.username|default:post.autor|default:"Anónimo" }} el {{ post.fecha_creacion|date:"d/m/Y H:i" }}{% endblock %}
 
 {% block content %}
-    
-    <h1>{{ post.titulo }}</h1>
+<article class="mb-4">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
 
-    <p>Autor: {{ post.autor }}</p>
-    <p>Estado: {{ post.estado }}</p>
-    <p>Fecha: {{ post.fecha_creacion }}</p>
+            <!-- Imagen principal si existe -->
+            {% if post.imagen %}
+                <div class="mb-4 text-center">
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="img-fluid rounded shadow" style="width: 100%; max-height: 420px; object-fit: cover;">
+                </div>
+            {% endif %}
 
-    {% if post.imagen %}
-        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" width="600" />
-    {% endif %}
+            <!-- Contenido del post -->
+            <div class="fs-5 mb-4" style="line-height: 1.8; white-space: pre-line;">
+                {{ post.contenido }}
+            </div>
 
-    <hr />
+            <!-- Metadatos adicionales -->
+            {% if post.estado %}
+                <p class="text-muted small">Estado: <span class="badge bg-secondary">{{ post.estado }}</span></p>
+            {% endif %}
 
-    <p>{{ post.contenido }}</p>
+            <!-- Botones de edición/eliminación solo para el autor -->
+            {% if user.is_authenticated and user == post.autor %}
+                <div class="border-top pt-3 mt-4 d-flex gap-2">
+                    <a href="{% url 'editar_post' post.slug %}" class="btn btn-sm btn-outline-warning">Editar post</a>
+                    <a href="{% url 'eliminar_post' post.slug %}" class="btn btn-sm btn-outline-danger">Eliminar post</a>
+                </div>
+            {% endif %}
 
-    <hr />
+            <!-- Enlace para regresar -->
+            <div class="mt-4 border-top pt-3">
+                <a href="{% url 'lista_posts' %}" class="text-decoration-none">&larr; Volver al listado</a>
+            </div>
 
-    {% if request.user.is_authenticated and request.user == post.autor %}
-        <a href="{% url 'editar_post' post.slug %}">Editar</a>
-        <a href="{% url 'eliminar_post' post.slug %}">Eliminar</a>
-    {% endif %}
-
-    <a href="{% url 'lista_posts' %}">Volver al listado</a>
-
+        </div>
+    </div>
+</article>
 {% endblock %}
+
